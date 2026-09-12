@@ -1,0 +1,12 @@
+[Unit]
+Description=Google Picker example (static page on 127.0.0.1:8460)
+After=network.target
+
+[Service]
+WorkingDirectory=/mnt/projects/dev/google-picker-example/web
+ExecStart=/usr/bin/python3 -m http.server 8460 --bind 127.0.0.1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
