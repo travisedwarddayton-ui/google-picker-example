@@ -12,7 +12,7 @@ integration guide (developers.google.com/workspace/drive/picker/guides/web-picke
 | Project ID | `rtd-picker-example` |
 | Project number (Picker App ID) | `1093745730203` |
 | APIs enabled | Google Picker API, Google Drive API, API Keys API |
-| Browser API key | created with gcloud; restricted to Picker + Drive and to the referrers `http://localhost:8460/*`, `http://127.0.0.1:8460/*`, `https://docs.google.com/*` (the docs.google.com referrer is required by the Picker) |
+| Browser API key | created with gcloud; restricted to Picker + Drive and to the referrers `http://localhost:8460/*`, `http://127.0.0.1:8460/*`, `https://deathstar.tail944d3b.ts.net:8450/*`, `https://docs.google.com/*` (the docs.google.com referrer is required by the Picker) |
 | Owner | travisedwarddayton@gmail.com (no organisation, no billing needed for these APIs) |
 
 Credentials live in Proton Pass (vault of record) and in the local `pass` store under
@@ -43,6 +43,11 @@ The page picks the new `config.js` up on reload.
 
     systemctl --user enable --now google-picker-example.service   # unit file in ops/
     xdg-open http://localhost:8460
+
+From any device on the tailnet: https://deathstar.tail944d3b.ts.net:8450 (Tailscale
+serve, HTTPS 8450 to 127.0.0.1:8460). Sign-in from that URL works only if the origin
+`https://deathstar.tail944d3b.ts.net:8450` is also listed under Authorized JavaScript
+origins on the OAuth client (console, Google Auth Platform > Clients).
 
 Click **Sign in and open the Picker**, choose files, and the page lists them and shows the
 raw Picker response plus a Drive `files.get` for the first one.
