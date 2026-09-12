@@ -16,4 +16,4 @@ window.PICKER_CONFIG = {
   clientId: '$client_id',
 };
 JS
-echo "wrote web/config.js (clientId ${client_id:+set}${client_id:-EMPTY: create the OAuth web client, then: pass insert google/rtd-picker-example/oauth-web-client-id})"
+if [ -n "$client_id" ]; then echo "wrote web/config.js (clientId $client_id)"; else echo "wrote web/config.js (clientId EMPTY: create the OAuth web client, then: pass insert google/rtd-picker-example/oauth-web-client-id)"; fi
